@@ -15,7 +15,7 @@ class AuthService extends ChangeNotifier {
   static const String testEmail = "test@kisan.com";
   static const String testPassword = "test123";
   static const String testName = "Test Farmer";
-  static const String testPhone = "+919876543210";
+  static const String testPhone = "917007178310";
   
   User? get currentUser => _currentUser;
   bool get isLoading => _isLoading;

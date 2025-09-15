@@ -345,22 +345,24 @@ class EnhancedMessageBubble extends StatelessWidget {
           children: [
             Icon(Icons.copy, color: AppTheme.primaryGreen),
             SizedBox(width: 8),
-            Text(
-              currentLanguage == 'kn' ? 'ಸಂದೇಶ ಕಾಪಿ ಮಾಡಿ' : 'Copy Message',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
+          Text(
+  currentLanguage == 'ml' ? 'മെസേജ് പകർത്തുക' : 'Copy Message',
+  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+),
+
           ],
         ),
-        content: Text(
-          currentLanguage == 'kn' 
-              ? 'ಈ ಸಂದೇಶವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಕಾಪಿ ಮಾಡಬೇಕೆ?'
-              : 'Do you want to copy this message to clipboard?',
-        ),
+       content: Text(
+  currentLanguage == 'ml' 
+      ? 'ഈ സന്ദേശം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തണോ?'
+      : 'Do you want to copy this message to clipboard?',
+),
+
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              currentLanguage == 'kn' ? 'ರದ್ದುಮಾಡಿ' : 'Cancel',
+             currentLanguage == 'ml' ? 'റദ്ദാക്കുക' : 'Cancel',
               style: TextStyle(color: Colors.grey[600]),
             ),
           ),
@@ -374,7 +376,8 @@ class EnhancedMessageBubble extends StatelessWidget {
               foregroundColor: Colors.white,
             ),
             child: Text(
-              currentLanguage == 'kn' ? 'ಕಾಪಿ' : 'Copy',
+              currentLanguage == 'ml' ? 'പകർത്തുക' : 'Copy',
+
             ),
           ),
         ],
@@ -392,9 +395,10 @@ class EnhancedMessageBubble extends StatelessWidget {
             Icon(Icons.check, color: Colors.white, size: 16),
             SizedBox(width: 8),
             Text(
-              currentLanguage == 'kn' 
-                  ? 'ಸಂದೇಶ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ'
-                  : 'Message copied to clipboard',
+             currentLanguage == 'ml' 
+    ? 'സന്ദേശം ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തിയിരിക്കുന്നു'
+    : 'Message copied to clipboard',
+
             ),
           ],
         ),
@@ -411,19 +415,20 @@ class EnhancedMessageBubble extends StatelessWidget {
     final diff = now.difference(timestamp);
     
     if (diff.inDays > 0) {
-      return currentLanguage == 'kn' 
-          ? '${diff.inDays} ದಿನಗಳ ಹಿಂದೆ'
-          : '${diff.inDays} days ago';
-    } else if (diff.inHours > 0) {
-      return currentLanguage == 'kn' 
-          ? '${diff.inHours} ಗಂಟೆಗಳ ಹಿಂದೆ'
-          : '${diff.inHours} hours ago';
-    } else if (diff.inMinutes > 0) {
-      return currentLanguage == 'kn' 
-          ? '${diff.inMinutes} ನಿಮಿಷಗಳ ಹಿಂದೆ'
-          : '${diff.inMinutes} minutes ago';
-    } else {
-      return currentLanguage == 'kn' ? 'ಈಗ' : 'Now';
-    }
+  return currentLanguage == 'ml' 
+      ? '${diff.inDays} ദിവസം മുമ്പ്'
+      : '${diff.inDays} days ago';
+} else if (diff.inHours > 0) {
+  return currentLanguage == 'ml' 
+      ? '${diff.inHours} മണിക്കൂർ മുമ്പ്'
+      : '${diff.inHours} hours ago';
+} else if (diff.inMinutes > 0) {
+  return currentLanguage == 'ml' 
+      ? '${diff.inMinutes} മിനിറ്റ് മുമ്പ്'
+      : '${diff.inMinutes} minutes ago';
+} else {
+  return currentLanguage == 'ml' ? 'ഇപ്പോൾ' : 'Now';
+}
+
   }
 }

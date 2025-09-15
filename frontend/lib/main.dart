@@ -4,6 +4,12 @@ import 'package:provider/provider.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 
+// New import for crop recommendation screen
+import 'screens/crop_recommendation_screen.dart';
+
+// New import for yield prediction screen
+import 'screens/yield_prediction_screen.dart';
+
 import 'config/app_theme.dart';
 import 'screens/splash_screen.dart';
 import 'screens/language_selection_screen.dart';
@@ -64,7 +70,7 @@ class KisanApp extends StatelessWidget {
             ],
             supportedLocales: const [
               Locale('en', 'US'),
-              Locale('kn', 'IN'), // Kannada
+              Locale('ml', 'IN'), // Malayalam
             ],
 
             // ✅ Routes added
@@ -79,6 +85,12 @@ class KisanApp extends StatelessWidget {
               '/marketplace': (context) => MarketplaceScreen(),
               '/helpline': (context) => const HelplineNumbersScreen(), // ✅ Helpline route
               '/krishi_learning': (context) => const KrishiLearningScreen(), // ✅ Krishi Learning route
+              
+              // New route for crop recommendation screen
+              '/crop_recommendation': (context) => CropRecommendationScreen(),
+
+              // New route for yield prediction screen
+              '/yield_prediction': (context) => YieldPredictionScreen(),
             },
           );
         },
@@ -86,11 +98,10 @@ class KisanApp extends StatelessWidget {
     );
   }
 }
-
 // Auth Wrapper to manage authentication state
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
-
+ 
   @override
   Widget build(BuildContext context) {
     return Consumer<AuthService>(

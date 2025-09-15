@@ -63,12 +63,14 @@ class ApiService extends ChangeNotifier {
         final data = jsonDecode(response.body);
         return ChatResponse.fromJson(data);
       } else {
-        _setError('ಸರ್ವರ್ ದೋಷ: ${response.statusCode}');
+       _setError('സർവർ പിശക്: ${response.statusCode}');
+
       }
       return null;
     } catch (e) {
       debugPrint('Text message error: $e');
-      _setError('ಸಂದೇಶ ಕಳುಹಿಸುವುದರಲ್ಲಿ ದೋಷ');
+     _setError('സന്ദേശം അയയ്ക്കുന്നതിൽ പിഴവ്');
+
       return null;
     } finally {
       _setLoading(false);
@@ -90,14 +92,16 @@ class ApiService extends ChangeNotifier {
       
       // Return demo response
       return VoiceResponse(
-        transcript: 'ಧನ್ಯವಾದಗಳು, ನಿಮ್ಮ ಧ್ವನಿ ಸಂದೇಶವನ್ನು ಸ್ವೀಕರಿಸಲಾಗಿದೆ',
-        response: 'ನಮಸ್ಕಾರ! ಕೃಷಿ ಸಂಬಂಧಿ ಯಾವುದೇ ಸಹಾಯಕ್ಕಾಗಿ ನಾನು ಇಲ್ಲಿದ್ದೇನೆ.',
+       transcript: 'നന്ദി, നിങ്ങളുടെ ശബ്ദ സന്ദേശം സ്വീകരിച്ചു',
+response: 'നമസ്കാരം! കൃഷി സംബന്ധിച്ച ഏത് സഹായത്തിനും ഞാൻ ഇവിടെ ഉണ്ടായിരുന്നു.',
+
         conversationId: 'demo_conversation_${DateTime.now().millisecondsSinceEpoch}',
         audioUrl: null,
       );
     } catch (e) {
       debugPrint('Voice message error: $e');
-      _setError('ಧ್ವನಿ ಸಂದೇಶ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ದೋಷ');
+     _setError('ശബ്ദ സന്ദേശം പ്രോസസ്സ് ചെയ്യുന്നതിൽ പിഴവ്');
+
       return null;
     } finally {
       _setLoading(false);
@@ -110,7 +114,8 @@ class ApiService extends ChangeNotifier {
     required File imageFile,
     String plantType = '',
     String symptomsDescription = '',
-    String message = 'ಈ ಸಸ್ಯದ ಸಮಸ್ಯೆಯನ್ನು ಗುರುತಿಸಿ',
+    String message = 'ഈ സസ്യത്തിന്റെ പ്രശ്നം തിരിച്ചറിയുക',
+
   }) async {
     try {
       _setLoading(true);
@@ -121,17 +126,20 @@ class ApiService extends ChangeNotifier {
       
       // Return demo response
       return ImageDiagnosisResponse(
-        diagnosis: 'ಸಸ್ಯದ ಎಲೆಗಳಲ್ಲಿ ಸಣ್ಣ ಕಲೆಗಳು ಕಂಡುಬರುತ್ತಿವೆ',
-        treatment: [
-          'ಸಾವಯವ ಕೀಟನಾಶಕವನ್ನು ಬಳಸಿ',
-          'ನೀರಿನ ಪ್ರಮಾಣವನ್ನು ಕಡಿಮೆ ಮಾಡಿ',
-          'ಮಣ್ಣಿನ ಒಳಚರಾ ಸುಧಾರಿಸಿ'
-        ],
+        diagnosis: 'സസ്യത്തിന്റെ ഇലകളിൽ ചെറിയ നനവുകൾ കാണപ്പെടുന്നു',
+treatment: [
+  'സസ്യസംരക്ഷണ ഓർഗാനിക് കീടനാശകങ്ങൾ ഉപയോഗിക്കുക',
+  'വെള്ളത്തിന്റെ അളവ് കുറയ്ക്കുക',
+  'മണ്ണിന്റെ ഉള്ളിലെ ഘടകങ്ങൾ മെച്ചപ്പെടുത്തുക',
+],
+
+        
         confidence: 85.0,
       );
     } catch (e) {
       debugPrint('Image message error: $e');
-      _setError('ಚಿತ್ರ ವಿಶ್ಲೇಷಣೆಯಲ್ಲಿ ದೋಷ');
+    _setError('ചിത്ര വിശകലനത്തിൽ പിഴവ്');
+
       return null;
     } finally {
       _setLoading(false);
@@ -149,13 +157,15 @@ class ApiService extends ChangeNotifier {
       return [
         Message(
           id: '1',
-          content: 'ನಮಸ್ಕಾರ! ಕಿಸಾನ್ AI ಗೆ ಸ್ವಾಗತ',
+          content: 'നമസ്കാരം! കിസാൻ AI-യിൽ സ്വാഗതം',
+
           role: MessageRole.assistant,
           timestamp: DateTime.now().subtract(Duration(minutes: 5)),
         ),
         Message(
           id: '2',
-          content: 'ಧನ್ಯವಾದಗಳು',
+         content: 'നന്ദി',
+
           role: MessageRole.user,
           timestamp: DateTime.now().subtract(Duration(minutes: 3)),
         ),
@@ -178,10 +188,11 @@ class ApiService extends ChangeNotifier {
       return MarketPriceResponse(
         commodity: commodity,
         currentPrice: 2500.0,
-        unit: 'ಪ್ರತಿ ಕ್ವಿಂಟಲ್',
-        market: location,
-        trend: 'ಸ್ಥಿರ',
-        recommendation: 'ಮಾರಾಟಕ್ಕೆ ಉತ್ತಮ ಸಮಯ',
+      unit: 'ഓരോ ക്വിന്റലിനും',
+market: location,
+trend: 'സ്ഥിരം',
+       recommendation: 'വിൽപ്പനക്ക് മികച്ച സമയം',
+
         updatedAt: DateTime.now().toIso8601String(),
       );
     } catch (e) {
@@ -200,25 +211,26 @@ class ApiService extends ChangeNotifier {
       await Future.delayed(Duration(seconds: 1));
       
       return GovernmentSchemeResponse(
-        schemeName: 'ಪ್ರಧಾನ ಮಂತ್ರಿ ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ',
-        description: 'ಸಣ್ಣ ಮತ್ತು ಕನಿಷ್ಠ ರೈತರಿಗೆ ವಾರ್ಷಿಕ ಆರ್ಥಿಕ ಸಹಾಯ',
-        benefits: [
-          'ವಾರ್ಷಿಕ ₹6000 ನೇರ ಲಾಭ ವರ್ಗಾವಣೆ',
-          'ಮೂರು ಸಮಾನ ಕಂತುಗಳಲ್ಲಿ ವಿತರಣೆ',
-        ],
-        eligibility: [
-          '2 ಹೆಕ್ಟೇರ್ ವರೆಗಿನ ಭೂಮಿ ಇರುವ ರೈತ ಕುಟುಂಬಗಳು',
-        ],
-        applicationProcess: [
-          'ಆನ್‌ಲೈನ್ ಅರ್ಜಿ ನೀಡಿ',
-          'ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
-        ],
-      );
-    } catch (e) {
-      debugPrint('Schemes search error: $e');
-      return null;
-    }
+  schemeName: 'പ്രധാനമന്ത്രി കിസാൻ സുമാൻ निधി',
+  description: 'ചെറിയതും കുറവുമായ മിക്ക കർഷകർക്കും വാർഷിക സാമ്പത്തിക സഹായം',
+  benefits: [
+    'വാർഷികം ₹6000 നേരിട്ട് ലാഭമാറ്റം',
+    'മൂന്ന് സമാന കিস্তികളായി വിതരണം',
+  ],
+  eligibility: [
+    '2 ഹെക്ടർ വരെ ഭൂമി ഉള്ള കർഷക കുടുംബങ്ങൾ',
+  ],
+  applicationProcess: [
+    'ഓൺലൈനിൽ അപേക്ഷ സമർപ്പിക്കുക',
+    'ആവശ്യമായ രേഖകൾ അപ്‌ലോഡ് ചെയ്യുക',
+  ],
+);
+} catch (e) {
+  debugPrint('Schemes search error: $e');
+  return null;
+}
   }
+
 
   /// Update user context (demo)
   Future<bool> updateUserContext({

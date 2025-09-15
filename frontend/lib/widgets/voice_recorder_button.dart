@@ -67,7 +67,7 @@ class _VoiceRecorderButtonState extends State<VoiceRecorderButton>
     if (!audioService.hasPermission) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಅಗತ್ಯ'),
+        content: Text('മൈക്രോഫോൺ അനുമതി ആവശ്യമാണ്'),
           backgroundColor: AppTheme.errorRed,
         ),
       );
@@ -99,7 +99,8 @@ class _VoiceRecorderButtonState extends State<VoiceRecorderButton>
       // For demo purposes, we'll use a placeholder transcript
       // In a real implementation, you might want to show a processing dialog
       // or get the transcript from the API response
-      final transcript = 'ಧ್ವನಿ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗಿದೆ';
+      final transcript = 'ശബ്ദ സന്ദേശം റെക്കോർഡ് ചെയ്തു';
+
       widget.onRecordingComplete(audioFile, transcript);
     }
   }
@@ -195,7 +196,8 @@ class RecordingInstructionWidget extends StatelessWidget {
           ),
           SizedBox(width: 8),
           Text(
-            'ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ',
+           'സംസാരം ആരംഭിക്കാൻ അമർത്തി പിടിക്കുക',
+
             style: AppTheme.kannadaCaption.copyWith(
               color: AppTheme.primaryGreen,
               fontWeight: FontWeight.w500,

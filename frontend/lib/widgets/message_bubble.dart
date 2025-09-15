@@ -71,10 +71,11 @@ class MessageBubble extends StatelessWidget {
                           ),
                           SizedBox(width: 8),
                           Text(
-                            'ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತಿದೆ...',
-                            style: AppTheme.kannadaCaption.copyWith(
-                              fontStyle: FontStyle.italic,
-                            ),
+  'പ്രക്രിയ പുരോഗമിക്കുന്നു...',
+  style: AppTheme.kannadaCaption.copyWith(
+    fontStyle: FontStyle.italic,
+  ),
+
                           ),
                         ],
                       ),
@@ -202,7 +203,8 @@ class MessageBubble extends StatelessWidget {
               ),
               SizedBox(width: 12),
               Text(
-                '🔊 ಆಡಿಯೋ ಸಂದೇಶ',
+               '🔊 ഓഡിയോ സന്ദേശം',
+
                 style: AppTheme.kannadaCaption.copyWith(
                   color: message.isUser ? Colors.white70 : AppTheme.secondaryText,
                   fontWeight: FontWeight.w500,
@@ -270,15 +272,15 @@ class MessageBubble extends StatelessWidget {
   String _formatTime(DateTime dateTime) {
     final now = DateTime.now();
     final difference = now.difference(dateTime);
-    
-    if (difference.inMinutes < 1) {
-      return 'ಈಗ';
-    } else if (difference.inHours < 1) {
-      return '${difference.inMinutes} ನಿಮಿಷಗಳ ಹಿಂದೆ';
-    } else if (difference.inDays < 1) {
-      return '${difference.inHours} ಗಂಟೆಗಳ ಹಿಂದೆ';
-    } else {
-      return '${dateTime.day}/${dateTime.month} ${dateTime.hour}:${dateTime.minute.toString().padLeft(2, '0')}';
-    }
+   if (difference.inMinutes < 1) {
+  return 'ഇപ്പോൾ';
+} else if (difference.inHours < 1) {
+  return '${difference.inMinutes} മിനിറ്റ് മുമ്പ്';
+} else if (difference.inDays < 1) {
+  return '${difference.inHours} മണിക്കൂർ മുമ്പ്';
+} else {
+  return '${dateTime.day}/${dateTime.month} ${dateTime.hour}:${dateTime.minute.toString().padLeft(2, '0')}';
+}
+
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: strict_top_level_inference
 
 import 'package:flutter/material.dart';
+import 'package:kisan_app/screens/crop_recommendation_screen.dart';
 import 'package:kisan_app/screens/krishi_learning.dart';
 import 'package:kisan_app/screens/marketplace_screen.dart';
 import 'package:kisan_app/screens/helpline_numbers.dart'; // Added import
@@ -40,6 +41,8 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
     'assets/images/pexels-srihari-jaddu-1006683-3066025.jpg',
     'assets/images/pexels-vr-visualrepo-2147871274-29803637.jpg',
   ];
+  
+
   
   @override
   void initState() {
@@ -394,6 +397,40 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
       ),
     );
   }
+  Widget _buildHeader(String currentLanguage, bool isDark) {
+    // ... (aapka maujooda header code)
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        // ... (aapke maujooda header ke left side ke elements)
+
+        // Naya Crop Recommendation Button
+        TextButton( // Ya ElevatedButton/OutlinedButton aapki design ke anusaar
+          onPressed: _navigateToCropRecommendationScreen, // Yeh function define karna hoga
+          child: Text(
+            currentLanguage == 'kn' ? 'ಬೆಳೆ ಶಿಫಾರಸು' : 'Crop Recommendation',
+            style: TextStyle(
+              color: isDark ? Colors.white : AppTheme.primaryGreen,
+              // Aap apni styling yahan add kar sakte hain
+            ),
+          ),
+        ),
+
+        // ... (aapke maujooda header ke right side ke elements, jaise settings icon)
+      ],
+    );
+  }
+
+// Navigational function (jaisa pehle discuss kiya gaya tha)
+  void _navigateToCropRecommendationScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CropRecommendationScreen(),
+      ),
+    );
+  }
+
 
   Widget _buildAppTitle(String currentLanguage, bool isDark) {
     return Center(
@@ -757,67 +794,64 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
     );
   }
 
+
   // Navigation methods
-  void _navigateToImageUpload() {
-    _showImageSourceDialog();
-  }
+void _navigateToImageUpload() {
+  _showImageSourceDialog();
+}
+
+void _navigateToSchemes() {
+  final languageService = context.read<LanguageService>();
+  final currentLanguage = languageService.selectedLanguage;
   
-  void _navigateToSchemes() {
-    final languageService = context.read<LanguageService>();
-    final currentLanguage = languageService.selectedLanguage;
-    
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => GovernmentSchemesScreen(selectedLanguage: currentLanguage),
-      ),
-    );
-  }
-  
-  void _navigateToClimateAlertScreen() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => ClimateAlertScreen(),
-      ),
-    );
-  }
-
-  void _navigateToMarketplaceScreen() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => MarketplaceScreen(),
-      ),
-    );
-  }
-
-  void _navigateToHelplineNumbersScreen() { // New navigation method
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => HelplineNumbersScreen(), // Assumes this class name
-      ),
-    );
-  }
-  void _navigateToKrishiLearningScreen() { // ✅ Updated navigation method
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => const KrishiLearningScreen(), // ✅ Go to Krishi Learning screen
-      ),
-    );
-  }
-
-  void _navigateToChat() {
-    final languageService = context.read<LanguageService>();
-    final currentLanguage = languageService.selectedLanguage;
-    
-    Navigator.of(context).push(
-      MaterialPageRoute(
-       builder: (context) => ChatScreen(
-        selectedLanguage: currentLanguage,
-        initialImageFile: null,
-        initialImagePrompt: '',
-      ),
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (context) => GovernmentSchemesScreen(selectedLanguage: currentLanguage),
     ),
-    );
-  }
+  );
+}
+
+void _navigateToClimateAlertScreen() {
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (context) => ClimateAlertScreen(),
+    ),
+  );
+}
+
+void _navigateToMarketplaceScreen() {
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (context) => MarketplaceScreen(),
+    ),
+  );
+}
+
+void _navigateToHelplineNumbersScreen() { // New navigation method
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (context) => HelplineNumbersScreen(),
+    ),
+  );
+}
+
+void _navigateToChat() {
+  final languageService = context.read<LanguageService>();
+  final currentLanguage = languageService.selectedLanguage;
+  
+  Navigator.of(context).push(
+    MaterialPageRoute(
+     builder: (context) => ChatScreen(
+      selectedLanguage: currentLanguage,
+      initialImageFile: null,
+      initialImagePrompt: '',
+    ),
+  ),
+  );
+}
+
+
+
 
   // Dialog methods (unchanged)
   void _showLanguageDialog() {
@@ -855,14 +889,14 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
           children: [
             _buildLanguageOption('en', 'English', 'Switch to English', currentLanguage, isDark),
             SizedBox(height: 8),
-            _buildLanguageOption('kn', 'ಕನ್ನಡ', 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ', currentLanguage, isDark),
+            _buildLanguageOption('mn', 'ಕನ್ನಡ', 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ', currentLanguage, isDark),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              currentLanguage == 'kn' ? 'ರದ್ದುಮಾಡಿ' : 'Cancel',
+              currentLanguage == 'mns' ? 'ರದ್ದುಮಾಡಿ' : 'Cancel',
               style: TextStyle(color: AppTheme.primaryGreen),
             ),
           ),

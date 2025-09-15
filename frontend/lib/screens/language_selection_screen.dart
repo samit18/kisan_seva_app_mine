@@ -103,7 +103,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                     const SizedBox(height: 8),
 
                     Text(
-                      'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ',
+                     'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
+
                       style: AppTheme.kannadaHeading.copyWith(
                         color: Colors.white70,
                         fontSize: 24,
@@ -122,10 +123,10 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                     ),
 
                     const SizedBox(height: 20),
+_buildLanguageOption(
+  'മലയാളം',
+  'മലയാളത്തിൽ തുടരുക',
 
-                    _buildLanguageOption(
-                      'ಕನ್ನಡ',
-                      'ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಸಿ',
                       Icons.translate,
                       'kn',
                     ),
@@ -140,7 +141,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Text(
-                        'You can change the language later in settings\nನೀವು ನಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಭಾಷೆಯನ್ನು ಬದಲಾಯಿಸಬಹುದು',
+                        'You can change the language later in settings\nനീങ്ങളുടെ ഭാഷയെ-settings-ൽ പിന്നീട് മാറ്റാം',
+
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 14,

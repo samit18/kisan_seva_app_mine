@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'crop_recommendation_screen.dart';
+import 'yield_prediction_screen.dart';
 
 class MarketplaceScreen extends StatefulWidget {
   @override
@@ -134,6 +136,36 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
             ),
           ),
 
+          // 🌟 Hackathon-level Buttons
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _buildFeatureButton(
+                    "Crop Recommendation",
+                    Icons.agriculture,
+                    Colors.orange,
+                    () {
+                      Navigator.pushNamed(context, '/crop_recommendation');
+                    },
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: _buildFeatureButton(
+                    "Yield Prediction",
+                    Icons.bar_chart,
+                    Colors.purple,
+                    () {
+                      Navigator.pushNamed(context, '/yield_prediction');
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           // 🛒 Products Grid
           Expanded(
             child: GridView.builder(
@@ -152,6 +184,44 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  // Hackathon-level Feature Button
+  Widget _buildFeatureButton(
+      String title, IconData icon, Color color, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [color.withOpacity(0.8), color],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.4),
+              offset: Offset(0, 6),
+              blurRadius: 8,
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: Colors.white, size: 26),
+            SizedBox(width: 8),
+            Text(
+              title,
+              style: TextStyle(
+                  color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -206,7 +276,6 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 🖼 Product Image
           ClipRRect(
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             child: Image.network(
@@ -221,8 +290,6 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
               ),
             ),
           ),
-
-          // 📄 Product Details
           Padding(
             padding: const EdgeInsets.all(10.0),
             child: Column(

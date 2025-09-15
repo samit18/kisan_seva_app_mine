@@ -178,7 +178,9 @@ class _SplashScreenState extends State<SplashScreen>
 
                         // App Name in Kannada
                         Text(
-                          'ಕೃಷಿ ಮಿತ್ರ',
+                        'കൃഷി മിത്ര',
+
+
                           textAlign: TextAlign.center, // Good practice for centered text
                           style: AppTheme.kannadaHeading.copyWith( // Ensure this style doesn't have fixed height
                             color: Colors.white,
@@ -212,7 +214,9 @@ class _SplashScreenState extends State<SplashScreen>
 
                         // Loading text in Kannada
                         Text(
-                          'ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ...',
+                        'ആരംഭിക്കുന്നു...',
+
+
                           textAlign: TextAlign.center, // Good practice
                           style: AppTheme.kannadaBody.copyWith( // Ensure this style doesn't have fixed height
                             color: Colors.white70,

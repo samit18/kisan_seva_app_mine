@@ -21,6 +21,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
+  
+  get currentLanguage => null;
 
   @override
   void initState() {
@@ -149,7 +151,12 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            isKannada ? 'ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ' : 'Enter your phone number',
+            currentLanguage == 'ml' 
+    ? 'നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക' 
+    : isKannada 
+        ? 'ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ' 
+        : 'Enter your phone number',
+
             style: TextStyle(
               fontSize: screenHeight * 0.03,
               fontWeight: FontWeight.bold,
@@ -213,7 +220,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
                   decoration: InputDecoration(
-                    hintText: isKannada ? 'ಫೋನ್ ಸಂಖ್ಯೆ' : 'Phone Number',
+                   hintText: currentLanguage == 'ml' ? 'ഫോൺ നമ്പർ' : (isKannada ? 'ಫೋನ್ ಸಂಖ್ಯೆ' : 'Phone Number'),
+
                     hintStyle: TextStyle(
                       fontFamily: isKannada ? 'NotoSansKannada' : null,
                       fontSize: screenHeight * 0.018,
@@ -229,38 +237,45 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
                     fontFamily: isKannada ? 'NotoSansKannada' : null,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return isKannada
-                          ? 'ಫೋನ್ ಸಂಖ್ಯೆ ಅವಶ್ಯಕ'
-                          : 'Phone number is required';
-                    }
+                  if (value == null || value.trim().isEmpty) {
+  return currentLanguage == 'ml'
+      ? 'ഫോൺ നമ്പർ ആവശ്യമാണ്'
+      : isKannada
+          ? 'ಫೋನ್ ಸಂಖ್ಯೆ ಅವಶ್ಯಕ'
+          : 'Phone number is required';
+}
+
                     if (value.length != 10) {
                       return isKannada
-                          ? 'ಮಾನ್ಯವಾದ 10 ಅಂಕಿಗಳ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ'
-                          : 'Enter valid 10-digit phone number';
-                    }
-                    return null;
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
+                        ? currentLanguage == 'ml'
+    ? 'സാധുവായ 10 അക്കമുള്ള ഫോൺ നമ്പർ നൽകുക'
+    : 'ಮಾನ್ಯವಾದ 10 ಅಂಕಿಗಳ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ'
+    : 'Enter valid 10-digit phone number';
+}
+return null;
+},
+),
+),
+],
+),
+),
+
         SizedBox(height: screenHeight * 0.04),
         Container(
           height: screenHeight * 0.07,
           constraints: BoxConstraints(minHeight: 50, maxHeight: 64),
           child: ElevatedButton(
             onPressed: _handleSendOtp,
-            child: Text(
-              isKannada ? 'OTP ಕಳುಹಿಸಿ' : 'Send OTP',
-              style: TextStyle(
-                fontSize: screenHeight * 0.022,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                fontFamily: isKannada ? 'NotoSansKannada' : null,
-              ),
-            ),
+           child: Text(
+  currentLanguage == 'ml' ? 'OTP അയയ്ക്കുക' : (isKannada ? 'OTP ಕಳುಹಿಸಿ' : 'Send OTP'),
+  style: TextStyle(
+    fontSize: screenHeight * 0.022,
+    fontWeight: FontWeight.bold,
+    color: Colors.white,
+    fontFamily: currentLanguage == 'ml' ? 'NotoSansMalayalam' : (isKannada ? 'NotoSansKannada' : null),
+  ),
+),
+
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.primaryGreen,
               shape: RoundedRectangleBorder(
@@ -336,7 +351,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
             style: TextStyle(
               fontSize: screenHeight * 0.02,
               color: Colors.grey[600],
-              fontFamily: isKannada ? 'NotoSansKannada' : null,
+              fontFamily: isKannada ? 'NotoSansMalyalam' : null,
             ),
             textAlign: TextAlign.center,
             maxLines: 3,
@@ -412,18 +427,19 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen>
                 fontFamily: isKannada ? 'NotoSansKannada' : null,
               ),
             ),
-            TextButton(
-              onPressed: _handleResendOtp,
-              child: Text(
-                isKannada ? 'ಮತ್ತೆ ಕಳುಹಿಸಿ' : 'Resend',
-                style: TextStyle(
-                  color: AppTheme.primaryGreen,
-                  fontSize: screenHeight * 0.018,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: isKannada ? 'NotoSansKannada' : null,
-                ),
-              ),
-            ),
+           TextButton(
+  onPressed: _handleResendOtp,
+  child: Text(
+    currentLanguage == 'ml' ? 'പുനഃസന്ദേശം അയയ്ക്കുക' : (isKannada ? 'ಮತ್ತೆ ಕಳುಹಿಸಿ' : 'Resend'),
+    style: TextStyle(
+      color: AppTheme.primaryGreen,
+      fontSize: screenHeight * 0.018,
+      fontWeight: FontWeight.bold,
+      fontFamily: currentLanguage == 'ml' ? 'NotoSansMalayalam' : (isKannada ? 'NotoSansKannada' : null),
+    ),
+  ),
+),
+
           ],
         ),
       ],

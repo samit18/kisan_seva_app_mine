@@ -709,17 +709,22 @@ class _ChatScreenState extends State<ChatScreen> {
         _isLoading = false;
       });
 
-      String errorMessage = languageService.selectedLanguage == 'kn' 
-          ? 'ಧ್ವನಿ ಸಂದೇಶ ಕಳುಹಿಸುವಲ್ಲಿ ದೋಷ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
-          : 'Failed to send voice message. Please try again.';
+    String errorMessage = languageService.selectedLanguage == 'ml'
+    ? 'ശബ്ദ സന്ദേശം അയയ്ക്കുന്നതിൽ പരാജയം. ദയവായി വീണ്ടും ശ്രമിക്കുക.'
+    : languageService.selectedLanguage == 'kn'
+        ? 'ಧ್ವನಿ ಸಂದೇಶ ಕಳುಹಿಸುವಲ್ಲಿ ದೋಷ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+        : 'Failed to send voice message. Please try again.';
+
 
       if (e is ChatException) {
-        if (e.message.contains('Network error')) {
-          errorMessage = languageService.selectedLanguage == 'kn'
-              ? 'ನೆಟ್‌ವರ್ಕ್ ದೋಷ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ.'
-              : 'Network error. Please check your internet connection.';
-        }
-      }
+  if (e.message.contains('Network error')) {
+    errorMessage = languageService.selectedLanguage == 'ml'
+        ? 'നെറ്റ്‌വർക്കിലെ പിശക്. ദയവായി നിങ്ങളുടെ ഇന്റർനെറ്റ് ബന്ധം പരിശോധിക്കുക.'
+        : languageService.selectedLanguage == 'kn'
+            ? 'ನೆಟ್‌ವರ್ಕ್ ದೋಷ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ.'
+            : 'Network error. Please check your internet connection.';
+  }
+}
 
       _showErrorSnackBar(errorMessage);
     }
